@@ -17,6 +17,12 @@ section .bss
     copy_qword    resq 1
     copy_first    resq 1
     copy_second   resq 1
+    res_add       resq 1
+    res_sub       resq 1
+    res_imul      resq 1
+    res_div_quot  resq 1
+    res_div_rem   resq 1
+    res_signed    resq 1
 
 section .text
 global main
@@ -38,6 +44,33 @@ main:
     mov [copy_qword], rdx
     mov [copy_first], r8
     mov [copy_second], r9
+    
+    ; addition: 125 + 8
+    mov rax, r8
+    add rax, r9
+    mov [res_add], rax
+
+    ; subtraction: 125 - 8
+    mov rax, r8
+    sub rax, r9
+    mov [res_sub], rax
+
+    ; multiplication: 125 * 8
+    mov rax, r8
+    imul rax, r9
+    mov [res_imul], rax
+
+    ; unsigned division: 125 / 8
+    mov rax, r8
+    xor edx, edx                        ; clear RDX before div
+    div r9
+    mov [res_div_quot], rax
+    mov [res_div_rem], rdx
+
+    ; signed addition: -37 + 8
+    mov rax, [signed_number]
+    add rax, r9
+    mov [res_signed], rax
 
     xor rax, rax
     ret
